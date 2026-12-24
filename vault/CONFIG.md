@@ -11,6 +11,7 @@ extensions:
         markers-folder: Markers
         activities-section: Activities
         projects-folder: Projects
+        timeline-limit: -1
     backlinks:
     project:
         folder: Projects
@@ -41,6 +42,7 @@ Here's the active configuration, including the status for each of the available 
         - `systems-path`: Folder with systems.
         - `teams-path`: Folder with teams.
         - `third-parties-path`: Folder with third parties.
+- 🟢 **backlinks**: Lists the documents that link to a document, through the `backlinks` query.
 - 🟢 **journal**: Journal extracted from daily notes, with markers, timelines and navigation.
     - provides: Journal
     - settings:
@@ -48,6 +50,7 @@ Here's the active configuration, including the status for each of the available 
         - `folder`: Folder with daily and weekly notes; defaults to `Journal`.
         - `markers-folder`: Subfolder of the journal folder with markers; defaults to `Markers`.
         - `projects-folder`: Folder with project documents; defaults to `Projects`.
+        - `timeline-limit`: Default number of days from today to include in timelines; defaults to `90`. A negative value means: no limit.
 - ⚪️️**omnifocus**: Compares projects in the vault with projects in OmniFocus.
     - requires: ProjectRepository
     - settings:
@@ -65,6 +68,7 @@ Here's the active configuration, including the status for each of the available 
 ### Queries
 
 - **alfred**: Output settings for the Alfred workflow
+- **backlinks**: Generates a list of documents that link to the specified document
 - **configuration**: Shows the curator settings, all available extensions with their status and dependencies, and all available queries and output formats.
 - **daynav**: Generates calendar navigation in the daily journal
 - **export**: Exports a document to vanilla Markdown.
@@ -89,7 +93,7 @@ Here's the active configuration, including the status for each of the available 
 
 - **json**: `application/json`, fenced
 - **markdown**: `text/markdown`, inline
-<!--/query (7a6622e1)-->
+<!--/query (afe419a7)-->
 
 Legend:
 

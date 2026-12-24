@@ -40,8 +40,10 @@ graph TB
     VaultReloader@{ shape: subproc }
     ConfigurationLoader ==> VaultInitializer
     ConfigurationLoader@{ shape: subproc }
-    VaultInitializer ==> DailyProducer
+    VaultInitializer ==> BacklinkQueryReferenceProducer
     VaultInitializer@{ shape: subproc }
+    BacklinkQueryReferenceProducer ==> DailyProducer
+    BacklinkQueryReferenceProducer@{ shape: subproc }
     DailyProducer ==> DailyRepository
     DailyProducer@{ shape: subproc }
     DailyRepository ==> FrontMatterRepository
@@ -60,8 +62,12 @@ graph TB
     ProjectStatusMarkerProducer@{ shape: subproc }
     ProjectStatusMarkerRepository ==> WeeklyProducer
     ProjectStatusMarkerRepository@{ shape: subproc }
-    WeeklyProducer ==> MarkerRepository
+    WeeklyProducer ==> BacklinkInitializer
     WeeklyProducer@{ shape: subproc }
+    BacklinkInitializer ==> BacklinkQueryReferenceRepository
+    BacklinkInitializer@{ shape: subproc }
+    BacklinkQueryReferenceRepository ==> MarkerRepository
+    BacklinkQueryReferenceRepository@{ shape: subproc }
     MarkerRepository ==> ProjectRepository
     MarkerRepository@{ shape: subproc }
     ProjectRepository ==> WeeklyRepository
@@ -74,12 +80,18 @@ graph TB
     ProjectLastModifiedAttributeValueProducer@{ shape: subproc }
     ProjectLeadAttributeValueProducer ==> ProjectStatusAttributeValueProducer
     ProjectLeadAttributeValueProducer@{ shape: subproc }
-    ProjectStatusAttributeValueProducer ==> ProjectAttributeRepository
+    ProjectStatusAttributeValueProducer ==> BacklinkExpunger
     ProjectStatusAttributeValueProducer@{ shape: subproc }
+    BacklinkExpunger ==> BacklinkProducer
+    BacklinkExpunger@{ shape: subproc }
+    BacklinkProducer ==> BacklinkRepository
+    BacklinkProducer@{ shape: subproc }
+    BacklinkRepository ==> ProjectAttributeRepository
+    BacklinkRepository@{ shape: subproc }
     ProjectAttributeRepository ==> ProjectAttributeValueFrontMatterWriter
     ProjectAttributeRepository@{ shape: subproc }
 ```
-<!--/query (200e1070)-->
+<!--/query (307a46f3)-->
 ## Producers and Consumers
 
 The following diagram shows processors combined with the payloads that processor consume and produce. The resulting diagram is a directed graph that has no cycles except for one: the `VaultReloader` is a special case that is automatically inserted at the front of the list. (I will explain that some other time.)
@@ -98,6 +110,9 @@ graph LR
     VaultInitializer --> Folder
     Reset --> VaultInitializer
     VaultInitializer@{ shape: subproc }
+    BacklinkQueryReferenceProducer --> BacklinkQueryReference
+    Document --> BacklinkQueryReferenceProducer
+    BacklinkQueryReferenceProducer@{ shape: subproc }
     DailyProducer --> Daily
     Document --> DailyProducer
     DailyProducer@{ shape: subproc }
@@ -124,6 +139,11 @@ graph LR
     WeeklyProducer --> Weekly
     Document --> WeeklyProducer
     WeeklyProducer@{ shape: subproc }
+    BacklinkInitializer --> Backlink
+    BacklinkQueryReference --> BacklinkInitializer
+    BacklinkInitializer@{ shape: subproc }
+    BacklinkQueryReference --> BacklinkQueryReferenceRepository
+    BacklinkQueryReferenceRepository@{ shape: subproc }
     Marker --> MarkerRepository
     MarkerRepository@{ shape: subproc }
     Project --> ProjectRepository
@@ -147,6 +167,14 @@ graph LR
     Project --> ProjectStatusAttributeValueProducer
     ProjectStatusMarker --> ProjectStatusAttributeValueProducer
     ProjectStatusAttributeValueProducer@{ shape: subproc }
+    BacklinkExpunger --> Backlink
+    BacklinkQueryReference --> BacklinkExpunger
+    BacklinkExpunger@{ shape: subproc }
+    BacklinkProducer --> Backlink
+    Document --> BacklinkProducer
+    BacklinkProducer@{ shape: subproc }
+    Backlink --> BacklinkRepository
+    BacklinkRepository@{ shape: subproc }
     ProjectAttributeRepository --> ProjectAttributeRepositoryUpdate
     Project --> ProjectAttributeRepository
     ProjectAttributeValue --> ProjectAttributeRepository
@@ -155,4 +183,4 @@ graph LR
     ProjectAttributeValue --> ProjectAttributeValueFrontMatterWriter
     ProjectAttributeValueFrontMatterWriter@{ shape: subproc }
 ```
-<!--/query (6e8fea89)-->
+<!--/query (cf686199)-->

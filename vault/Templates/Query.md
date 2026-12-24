@@ -6,6 +6,7 @@ key: value
 Queries available in this vault are:
 
 - **alfred**: Output settings for the Alfred workflow
+- **backlinks**: Generates a list of documents that link to the specified document
 - **configuration**: Shows the curator settings, all available extensions with their status and dependencies, and all available queries and output formats.
 - **daynav**: Generates calendar navigation in the daily journal
 - **export**: Exports a document to vanilla Markdown.
@@ -27,4 +28,4 @@ Queries available in this vault are:
 - **weeknav**: Generates calendar navigation in the weekly journal
 
 Use the 'help' query to get more information on a specific query.
-<!--/query (a9c9deab)-->
+<!--/query (2702b876)-->
