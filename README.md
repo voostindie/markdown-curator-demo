@@ -19,6 +19,8 @@ Regarding point 3: this is needed because I have not yet published a release of 
 
 Executing `run.sh` compiles, packages and runs the curator. It will then start watching the demo vault and do its magic.
 
+To run the curator as a native executable instead, install [GraalVM](https://www.graalvm.org) 25+, set the environment variable `GRAALVM_HOME` to its installation directory, and execute `run-native.sh`.
+
 ## About the demo curator
 
 The demo curator is extremely simple. All code is in a single class: [DemoCuratorModule](application/src/main/java/nl/ulso/curator/demo/DemoCuratorModule.java). This class:
