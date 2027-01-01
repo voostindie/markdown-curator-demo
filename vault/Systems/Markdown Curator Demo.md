@@ -1,9 +1,8 @@
-The **Markdown Curator Demo** is a demo application on top of the [[Markdown Curator]] framework that serves as a working example for a curator on a vault. The vault that this file is in, to be exact. It's like Inception.
+The Markdown Curator Demo is a demo application on top of the [[Markdown Curator]] framework that serves as a working example for a curator on a vault. The vault that this file is in, to be exact. It's like Inception.
 
 See <https://github.com/voostindie/markdown-curator-demo>
 
 ## Timeline
-
 <!--query:timeline-->
 - **[[2026-05-23]]**:
     - [[Markdown Curator Demo]]

@@ -1,7 +1,6 @@
 Vincent is the guy who coded the [[Markdown Curator]] and the [[Markdown Curator Demo]] and who authored this vault.
 
 ## Timeline
-
 <!--query:timeline-->
 - **[[2026-05-23]]**:
     - [[Meta Project]]

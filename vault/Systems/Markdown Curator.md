@@ -8,11 +8,16 @@ The simplest explanation:
 
 Here's a an example: a query that outputs a sorted list of all notes in the folder of this note, **Systems**:
 <!--query:list-->
+- [[Alfred]]
+- [[Alfred Markdown Curator workflow]]
 - [[Logseq]]
 - [[Markdown Curator]]
 - [[Markdown Curator Demo]]
+- [[Marked]]
+- [[Marked Markdown Curator filter]]
 - [[Obsidian]]
-<!--/query (73097d60)-->
+- [[Obsidian Alfred trigger plugin]]
+<!--/query (48b35ac8)-->
 
 The result is what I call "dynamic content in static Markdown documents, without lock-in". What I mean by that:
 
