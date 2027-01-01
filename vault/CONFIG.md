@@ -43,6 +43,20 @@ Here's the active configuration, including the status for each of the available 
         - `teams-path`: Folder with teams.
         - `third-parties-path`: Folder with third parties.
 - 🟢 **backlinks**: Lists the documents that link to a document, through the `backlinks` query.
+- ⚪️️**bilateral**: Tracks bilateral meetings with counterparts in the journal.
+    - requires: Directory, Journal
+    - settings:
+        - `counterpart-property`: Property that marks a contact as a counterpart; defaults to `1-on-1`.
+        - `default-recurrence-in-days`: Days between meetings, if the property has no number; defaults to `14`.
+        - `due-period-in-days`: Days before the end of the recurrence that a meeting is due; defaults to `7`.
+        - `meeting-prefix`: Text that meetings in the journal start with, without the `- `; defaults to `1-on-1`.
+- ⚪️️**directory**: Directory of teams, contacts and third parties.
+    - provides: Directory
+    - settings:
+        - `contacts-folder`: Folder with contacts; defaults to `Contacts`.
+        - `contacts-section`: Section in documents that lists contacts; defaults to `Contacts`.
+        - `teams-folder`: Folder with teams; defaults to `Teams`.
+        - `third-parties-folder`: Folder with third parties; defaults to `3rd Parties`.
 - 🟢 **journal**: Journal extracted from daily notes, with markers, timelines and navigation.
     - provides: Journal
     - settings:
@@ -51,6 +65,11 @@ Here's the active configuration, including the status for each of the available 
         - `markers-folder`: Subfolder of the journal folder with markers; defaults to `Markers`.
         - `projects-folder`: Folder with project documents; defaults to `Projects`.
         - `timeline-limit`: Default number of days from today to include in timelines; defaults to `90`. A negative value means: no limit.
+- ⚪️️**markergraph**: Graph of documents that are connected through marked lines in the journal.
+    - requires: Journal
+    - settings:
+        - `archived-style`: Mermaid style of documents in subfolders; defaults to `stroke:gray`.
+        - `types`: Types of nodes, by name; required. Each has a `folder`, and optionally a `shape`, `style-property`, `styles` by value of that property, and a `default-style`.
 - ⚪️️**omnifocus**: Compares projects in the vault with projects in OmniFocus.
     - requires: ProjectRepository
     - settings:
@@ -93,7 +112,7 @@ Here's the active configuration, including the status for each of the available 
 
 - **json**: `application/json`, fenced
 - **markdown**: `text/markdown`, inline
-<!--/query (afe419a7)-->
+<!--/query (12e796ec)-->
 
 Legend:
 
